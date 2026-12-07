@@ -1,0 +1,13 @@
+﻿@model proyWatchlist.Models.Contenido
+@{ ViewBag.Title = "Agregar"; }
+
+@if (ViewBag.mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensaje</div>
+}
+
+@using (Html.BeginForm("Create", "Watchlist", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("_Ficha", Model, new ViewDataDictionary(ViewData) { { "Modo", "create" } })
+}

@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Watchlist</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/watchlist.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            @Html.ActionLink("Watchlist", "IndexWatchlist", "Watchlist", new { area = "" }, new { @class = "navbar-brand" })
+            @Html.ActionLink("+ Agregar", "Create", "Watchlist", new { area = "" }, new { @class = "btn btn-sm btn-agregar" })
+        </div>
+    </nav>
+
+    <div class="container contenido">
+        @RenderBody()
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

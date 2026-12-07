@@ -1,0 +1,131 @@
+﻿@model proyWatchlist.Models.Contenido
+
+@{
+    string modo = (ViewData["Modo"] as string) ?? "details";
+    bool editable = (modo == "create" || modo == "edit");
+}
+
+<div class="ficha">
+
+    
+    <div class="ficha-foto">
+        <div class="ficha-poster">
+            @if (!string.IsNullOrEmpty(Model.Foto))
+            {
+                <img id="vista-previa" src="@Url.Content(Model.Foto)" alt="@Model.Titulo" />
+            }
+            else
+            {
+                <img id="vista-previa" alt="Vista previa" hidden />
+                <span class="ficha-sinfoto" id="sin-foto">Sin foto</span>
+            }
+        </div>
+
+        @if (editable)
+        {
+            @Html.TextBox("f", "", new { type = "file", accept = ".jpg", @class = "form-control mt-2" })
+        }
+    </div>
+
+    
+    <div class="ficha-info">
+
+        @if (editable)
+        {
+            if (modo == "edit")
+            {
+                @Html.HiddenFor(m => m.IdCont)
+                @Html.HiddenFor(m => m.Foto)
+            }
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Titulo, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.IdTipo, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.IdTipo, (SelectList)ViewBag.ListaTipos, "Seleccione un tipo", new { @class = "form-select" })
+                @Html.ValidationMessageFor(m => m.IdTipo, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.IdEstado, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.IdEstado, (SelectList)ViewBag.ListaEstados, "Seleccione un estado", new { @class = "form-select" })
+                @Html.ValidationMessageFor(m => m.IdEstado, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Calificacion, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Calificacion, new { @class = "form-control", type = "number", min = 0, max = 10 })
+                @Html.ValidationMessageFor(m => m.Calificacion, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Comentarios, new { @class = "form-label" })
+                @Html.TextAreaFor(m => m.Comentarios, 4, 1, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Comentarios, "", new { @class = "text-danger" })
+            </div>
+        }
+        else
+        {
+            <h2 class="ficha-titulo">@Model.Titulo</h2>
+
+            <dl class="ficha-datos">
+                <dt>Tipo</dt>
+                <dd>@Model.NombreTipo</dd>
+
+                <dt>Estado</dt>
+                <dd>@Model.NombreEstado</dd>
+
+                <dt>Calificación</dt>
+                <dd>@Model.Calificacion</dd>
+
+                <dt>Comentarios</dt>
+                <dd>@(string.IsNullOrWhiteSpace(Model.Comentarios) ? "—" : Model.Comentarios)</dd>
+            </dl>
+
+            if (modo == "delete")
+            {
+                <p class="text-danger">¿Seguro que quieres eliminar este contenido?</p>
+            }
+        }
+
+        <div class="ficha-botones">
+            @if (modo == "details")
+            {
+                @Html.ActionLink("Editar", "Edit", new { id = Model.IdCont }, new { @class = "btn btn-agregar" })
+            }
+            else
+            {
+                <button type="submit" class="btn btn-agregar">
+                    @(modo == "delete" ? "Eliminar" : modo == "edit" ? "Guardar cambios" : "Guardar")
+                </button>
+            }
+            @Html.ActionLink(modo == "details" ? "Volver" : "Cancelar", "IndexWatchlist", new { }, new { @class = "btn btn-volver" })
+        </div>
+    </div>
+</div>
+
+@if (editable)
+{
+    <script>
+                
+                (function () {
+                    var input = document.querySelector('input[name="f"]');
+                    if (!input) return;
+                    input.addEventListener('change', function () {
+                        var archivo = input.files[0];
+                        if (!archivo) return;
+                        var img = document.getElementById('vista-previa');
+                        img.src = URL.createObjectURL(archivo);
+                        img.hidden = false;
+                        var aviso = document.getElementById('sin-foto');
+                        if (aviso) aviso.hidden = true;
+                    });
+                })();
+    </script>
+}

@@ -1,0 +1,4 @@
+﻿@model proyWatchlist.Models.Contenido
+@{ ViewBag.Title = "Detalles"; }
+
+@Html.Partial("_Ficha", Model, new ViewDataDictionary(ViewData) { { "Modo", "details" } })

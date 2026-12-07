@@ -1,0 +1,113 @@
+﻿@model IEnumerable<proyWatchlist.Models.Contenido>
+
+
+@if (TempData["mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["mensaje"]
+    </div>
+}
+
+@{ int n = 0; }
+
+<div class="barra-vistas">
+    <button type="button" class="btn-vista activo" data-vista="lista">☰</button>
+    <button type="button" class="btn-vista" data-vista="catalogo">▦</button>
+</div>
+
+<div id="vista-lista">
+    <table class="table">
+    <tr class="header-row">
+        <th>
+            #
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Titulo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IdTipo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.IdEstado)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Calificacion)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Comentarios)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Foto)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        n++;
+        <tr>
+            <td>
+                @n
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreTipo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreEstado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Calificacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Comentarios)
+            </td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.Foto))
+                {
+                    <img src="@Url.Content(item.Foto)" alt="@item.Titulo" style="width:80px;height:80px;" />
+                }
+            </td>
+            <td>@Html.Partial("_Acciones", item)</td>
+        </tr>
+    }
+
+</table>
+</div>
+
+<div id="vista-catalogo" class="catalogo" hidden>
+    @foreach (var item in Model)
+    {
+        <div class="item-cat">
+            <div class="poster">
+                @if (!string.IsNullOrEmpty(item.Foto))
+                {
+                    <img src="@Url.Content(item.Foto)" alt="@item.Titulo" />
+                }
+            </div>
+            <div class="catalogo-pie">
+                <span class="catalogo-titulo" title="@item.Titulo">@item.Titulo</span>
+                @Html.Partial("_Acciones", item)
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        document.querySelectorAll('.btn-vista').forEach(function (b) {
+            b.addEventListener('click', function () {
+                var v = b.dataset.vista;
+                document.getElementById('vista-lista').hidden = (v !== 'lista');
+                document.getElementById('vista-catalogo').hidden = (v !== 'catalogo');
+                document.querySelectorAll('.btn-vista').forEach(function (x) {
+                    x.classList.toggle('activo', x === b);
+                });
+            });
+        });
+    </script>
+}
+
+

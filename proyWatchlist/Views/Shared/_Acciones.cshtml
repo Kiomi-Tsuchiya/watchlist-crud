@@ -1,0 +1,10 @@
+﻿@model proyWatchlist.Models.Contenido
+
+<div class="dropdown">
+    <button class="btn btn-puntos" type="button" data-bs-toggle="dropdown" aria-expanded="false">⋮</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li>@Html.ActionLink("Editar", "Edit", new { id = Model.IdCont }, new { @class = "dropdown-item" })</li>
+        <li>@Html.ActionLink("Detalles", "Details", new { id = Model.IdCont }, new { @class = "dropdown-item" })</li>
+        <li>@Html.ActionLink("Eliminar", "Delete", new { id = Model.IdCont }, new { @class = "dropdown-item eliminar" })</li>
+    </ul>
+</div>

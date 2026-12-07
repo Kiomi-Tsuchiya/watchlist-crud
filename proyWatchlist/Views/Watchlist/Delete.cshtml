@@ -1,0 +1,13 @@
+﻿@model proyWatchlist.Models.Contenido
+@{ ViewBag.Title = "Eliminar"; }
+
+@if (ViewBag.mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.mensaje</div>
+}
+
+@using (Html.BeginForm("Delete", "Watchlist", new { id = Model.IdCont }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("_Ficha", Model, new ViewDataDictionary(ViewData) { { "Modo", "delete" } })
+}
